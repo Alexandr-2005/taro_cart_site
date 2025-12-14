@@ -1,0 +1,26 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+<div class="container features">
+    <h1 class="page-title mb-4">Хроника изменений товаров</h1>
+    <div class="card dark-card">
+        <div class="card-body dark-card-body">
+            {% if changes %}
+                <ul class="list-unstyled change-log-list">
+                    {% for ch in changes %}
+                        <li class="change-log-item">
+                            <div class="change-title">{{ ch.message }}</div>
+                            <div class="change-meta">
+                                <span class="change-product"><i class="fa-solid fa-jedi"></i> {{ ch.product.name }}</span>
+                                <span class="change-date">{{ ch.created_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">Записей об изменениях пока нет.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

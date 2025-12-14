@@ -1,0 +1,43 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+<div class="container buy-product-page">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card dark-card">
+                <div class="card-header dark-card-header">
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                    <span>Оформление заказа</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    <div class="buy-product-info mb-3">
+                        <h4>{{ product.name }}</h4>
+                        {% if product.short_description %}
+                            <p class="text-muted">{{ product.short_description }}</p>
+                        {% endif %}
+                        <p>Цена за единицу: <strong>{{ product.price }}</strong> монет</p>
+                        {% if quantity %}
+                            <p>Количество: <strong>{{ quantity }}</strong></p>
+                            {% if total_price %}
+                                <p>Итого: <strong>{{ total_price }}</strong> монет</p>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ form.address.label_tag }}
+                            {{ form.address }}
+                            {% for err in form.address.errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-warning">Подтвердить заказ</button>
+                        <a href="{% url 'catalog' %}" class="btn btn-outline-light ms-2">Вернуться в каталог</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

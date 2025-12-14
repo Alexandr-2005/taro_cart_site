@@ -1,0 +1,102 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'main/css/main.css' %}">
+    <script src="https://kit.fontawesome.com/abed94c6d8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<aside>
+    <div class="logo-container">
+        <img src="{% static 'main/img/logo.png' %}" alt="Лого" class="logo-img">
+        <div class="tower-name">THE TOWER</div>
+    </div>
+    <ul>
+        <li class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <a href="{% url 'home' %}">
+                <i class="fa-regular fa-house"></i> Главная
+            </a>
+        </li>
+        <li class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+            <a href="{% url 'about' %}">
+                <i class="fa-solid fa-skull"></i> Про нас
+            </a>
+        </li>
+        <li class="{% if request.resolver_match.url_name == 'news_home' %}active{% endif %}">
+            <a href="{% url 'news_home' %}">
+                 <i class="fa-brands fa-wolf-pack-battalion"></i> Новости
+            </a>
+        </li>
+        <li class="{% if request.resolver_match.url_name == 'contact_forme' %}active{% endif %}">
+            <a href="{% url 'contact_forme' %}">
+                <i class="fa-solid fa-envelope"></i> Контакты
+            </a>
+        </li>
+        <li class="{% if request.resolver_match.url_name == 'catalog' %}active{% endif %}">
+            <a href="{% url 'catalog' %}">
+                <i class="fa-solid fa-store"></i> Каталог товаров
+            </a>
+        </li>
+    </ul>
+    
+    {% if user.is_authenticated %}
+    <div class="auth-buttons-container user-panel-container">
+        <div class="auth-title">СТРАЖ БАШНИ</div>
+        <div class="user-panel">
+            <div class="user-line">
+                <i class="fa-solid fa-user"></i>
+                <span>{{ request.user.username|default:request.user.email }}</span>
+            </div>
+            <a href="{% url 'cart' %}" class="user-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Корзина</span>
+            </a>
+            <a href="{% url 'wallet' %}" class="user-link">
+                <i class="fa-solid fa-coins"></i>
+                <span>Кошелек: {{ request.user.profile.wallet_balance }} монет</span>
+            </a>
+            <a href="{% url 'logout' %}" class="user-link user-link-exit">
+                <i class="fa-solid fa-door-open"></i>
+                <span>Покинуть Башню</span>
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="auth-buttons-container">
+        <div class="auth-title">ПРИСОЕДИНИТЬСЯ К ОРДЕНУ</div>
+        
+        <div class="auth-buttons-grid">
+            <a href="{% url 'auth' %}" class="auth-btn login-btn">
+                <i class="fa-solid fa-dungeon"></i>
+                <span>Войти в Башню</span>
+            </a>
+            
+            <div class="auth-divider">
+                <span>ИЛИ</span>
+            </div>
+            
+            <a href="{% url 'register'%}" class="auth-btn register-btn">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Стать посвященным</span>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+    <div class="info">
+        <p>Dark Medieval Portal</p>
+    </div>
+</aside>
+
+<main>
+    {% block content %}
+    {% endblock content %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

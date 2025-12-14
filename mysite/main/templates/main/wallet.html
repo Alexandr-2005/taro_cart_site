@@ -1,0 +1,30 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+<div class="container wallet-page">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card dark-card">
+                <div class="card-header dark-card-header text-center">
+                    <i class="fa-solid fa-coins"></i>
+                    <span>Кошелек стража</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    <p class="wallet-balance">Текущий баланс: <strong>{{ profile.wallet_balance }}</strong> монет</p>
+                    <form method="post" class="wallet-form mt-3">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ form.amount.label_tag }}
+                            {{ form.amount }}
+                            {% for err in form.amount.errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Пополнить кошелек</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

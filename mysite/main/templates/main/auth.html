@@ -1,0 +1,47 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+<div class="container auth-page">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card dark-card">
+                <div class="card-header dark-card-header text-center">
+                    <i class="fa-solid fa-dungeon"></i>
+                    <span>Вход в Башню</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for err in form.non_field_errors %}
+                                <div>{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ form.email.label_tag }}
+                            {{ form.email }}
+                            {% for err in form.email.errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="mb-3">
+                            {{ form.password.label_tag }}
+                            {{ form.password }}
+                            {% for err in form.password.errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Войти</button>
+                    </form>
+                    <div class="mt-3 text-center small">
+                        Если вы не зарегистрированы —
+                        <a href="{% url 'register' %}">зарегистрируйтесь</a>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

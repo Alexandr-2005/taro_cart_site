@@ -1,0 +1,133 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+<div class="features container-fluid">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="page-title">Врата Башни</h1>
+            <p class="text-muted">Здесь собираются хроники изменений и голоса стражей.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Лента изменений по товарам -->
+        <div class="col-lg-6 mb-4">
+            <div class="card dark-card h-100">
+                <div class="card-header dark-card-header">
+                    <i class="fa-solid fa-scroll"></i>
+                    <span>Хроника изменений товаров</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    {% if changes %}
+                        <ul class="list-unstyled change-log-list">
+                            {% for ch in changes %}
+                                <li class="change-log-item">
+                                    <div class="change-title">{{ ch.message }}</div>
+                                    <div class="change-meta">
+                                        <span class="change-product"><i class="fa-solid fa-jedi"></i> {{ ch.product.name }}</span>
+                                        <span class="change-date">{{ ch.created_at|date:"d.m.Y H:i" }}</span>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <div class="text-end mt-3">
+                            <a href="{% url 'product_changes' %}" class="btn btn-sm btn-warning">Подробнее</a>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Башня молчит. Изменений по товарам пока нет.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Новости сайта -->
+        <div class="col-lg-6 mb-4">
+            <div class="card dark-card h-100">
+                <div class="card-header dark-card-header">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>Новости Башни</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    {% if news_list %}
+                        <ul class="list-unstyled news-mini-list">
+                            {% for n in news_list %}
+                                <li class="news-mini-item">
+                                    <div class="news-mini-title">{{ n.title }}</div>
+                                    <div class="news-mini-meta">
+                                        <span>{{ n.date|date:"d.m.Y H:i" }}</span>
+                                        <a href="{% url 'news-detail' n.id %}" class="news-mini-link">читать</a>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <div class="text-end mt-3">
+                            <a href="{% url 'news_home' %}" class="btn btn-sm btn-warning">Все хроники</a>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Архивы новостей пусты.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок отзывов -->
+    <div class="row mt-4">
+        <div class="col-lg-6 mb-4">
+            <div class="card dark-card h-100">
+                <div class="card-header dark-card-header">
+                    <i class="fa-solid fa-feather"></i>
+                    <span>Оставить отзыв о Башне</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ review_form.name.label_tag }}
+                            {{ review_form.name }}
+                            {% for err in review_form.name.errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="mb-3">
+                            {{ review_form.text.label_tag }}
+                            {{ review_form.text }}
+                            {% for err in review_form.text.errors %}
+                                <div class="text-danger small">{{ err }}</div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="btn btn-warning">Оставить след в летописях</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card dark-card h-100">
+                <div class="card-header dark-card-header">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Последние отзывы стражей</span>
+                </div>
+                <div class="card-body dark-card-body">
+                    {% if reviews %}
+                        <ul class="list-unstyled review-list">
+                            {% for r in reviews %}
+                                <li class="review-item">
+                                    <div class="review-author">
+                                        <i class="fa-solid fa-user-astronaut"></i>
+                                        <span>{{ r.name }}</span>
+                                        <span class="review-date">{{ r.created_at|date:"d.m.Y" }}</span>
+                                    </div>
+                                    <div class="review-text">{{ r.text }}</div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted">Голоса стражей ещё не прозвучали. Будьте первым.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,63 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+<div class="container catalog-page">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h1 class="page-title">Каталог реликвий</h1>
+        </div>
+        <div class="col-md-6">
+            <form method="get" class="d-flex justify-content-end catalog-search-form">
+                <input type="text" name="q" value="{{ query }}" class="form-control me-2" placeholder="Поиск по имени товара">
+                <button type="submit" class="btn btn-warning">Найти</button>
+            </form>
+        </div>
+    </div>
+
+    {% if products %}
+        <div class="row g-4">
+            {% for product in products %}
+                <div class="col-md-4">
+                    <div class="card product-card h-100">
+                        {% if product.image %}
+                            <div class="product-image-wrapper">
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                            </div>
+                        {% elif product.image_url %}
+                            <div class="product-image-wrapper">
+                                <img src="{{ product.image_url }}" alt="{{ product.name }}" class="product-image">
+                            </div>
+                        {% endif %}
+                        <div class="card-body dark-card-body">
+                            <h5 class="product-title">{{ product.name }}</h5>
+                            {% if product.short_description %}
+                                <p class="product-short">{{ product.short_description }}</p>
+                            {% endif %}
+                            <div class="product-price-line">
+                                <span class="product-price">{{ product.price }} монет</span>
+                                {% if product.in_stock %}
+                                    <span class="badge bg-success ms-2">В наличии</span>
+                                {% else %}
+                                    <span class="badge bg-secondary ms-2">Нет в наличии</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-footer product-actions d-flex justify-content-between flex-wrap gap-1">
+                            <a href="{% url 'buy_product' product.id %}" class="btn btn-sm btn-warning">Купить</a>
+                            <form method="post" action="{% url 'add_to_cart' product.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-light" {% if not product.in_stock %}disabled{% endif %}>В корзину</button>
+                            </form>
+                            <a href="{% url 'product_detail' product.id %}" class="btn btn-sm btn-outline-warning">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-products text-center mt-5">
+            <p>В зале реликвий пока пусто. Стражи готовят новые артефакты.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

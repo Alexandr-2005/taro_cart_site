@@ -1,0 +1,140 @@
+{% extends "main/base.html" %}
+{% block title %}{{ title }}{% endblock title %}
+{% block content %}
+    <div class="features">
+        <h1>THE TOWER - Магазин Таро</h1>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="contact-card p-4 mb-4" style="
+                    background: rgba(30, 20, 10, 0.7);
+                    border-radius: 10px;
+                    border-left: 4px solid #8b0000;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+                ">
+                    <h3 class="mb-4" style="color: #d4af37;">
+                        <i class="fa-solid fa-book-dead"></i> Контактная информация
+                    </h3>
+                    
+                    <div class="contact-item mb-3">
+                        <h5 style="color: #8b0000;">
+                            <i class="fa-solid fa-location-dot"></i> Адрес:
+                        </h5>
+                        <p>г. Санкт-Петербург, ул. Таинственная, 13</p>
+                    </div>
+                    
+                    <div class="contact-item mb-3">
+                        <h5 style="color: #8b0000;">
+                            <i class="fa-solid fa-phone"></i> Телефон:
+                        </h5>
+                        <p>+7 (812) 666-13-13</p>
+                    </div>
+                    
+                    <div class="contact-item mb-3">
+                        <h5 style="color: #8b0000;">
+                            <i class="fa-solid fa-envelope"></i> Email:
+                        </h5>
+                        <p>contact@the-tower-tarot.ru</p>
+                    </div>
+                    
+                    <div class="contact-item mb-3">
+                        <h5 style="color: #8b0000;">
+                            <i class="fa-solid fa-clock"></i> Часы работы:
+                        </h5>
+                        <p>Пн-Пт: 13:00 - 23:00</p>
+                        <p>Сб-Вс: 12:00 - 02:00</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h5 style="color: #8b0000;">
+                            <i class="fa-solid fa-hand-sparkles"></i> Услуги:
+                        </h5>
+                        <p>• Продажа карт Таро</p>
+                        <p>• Индивидуальные гадания</p>
+                        <p>• Обучение тарологии</p>
+                        <p>• Эзотерическая литература</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="map-card p-4" style="
+                    background: rgba(30, 20, 10, 0.7);
+                    border-radius: 10px;
+                    border-left: 4px solid #d4af37;
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+                ">
+                    <h3 class="mb-4" style="color: #d4af37;">
+                        <i class="fa-solid fa-map-location-dot"></i> Мы находимся здесь
+                    </h3>
+                    
+                    <div class="map-container" style="
+                        border: 2px solid #8b0000;
+                        border-radius: 8px;
+                        overflow: hidden;
+                        height: 400px;
+                        position: relative;
+                    ">
+                        <!-- Здесь будет карта -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1998.6036253002985!2d30.32701061575363!3d59.93871616905425!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4696310fca5ba729%3A0xea9c53d4493c879f!2z0JHQvtC70YzRiNCw0Y8g0JrQvtC90Y7RiNC10L3QvdCw0Y8g0YPQuy4sIDEzLCDQodCw0L3QutGCLdCf0LXRgtC10YDQsdGD0YDQsywgMTkxMTg2!5e0!3m2!1sru!2sru!4v1678880000000!5m2!1sru!2sru" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                        
+                        <div style="
+                            position: absolute;
+                            bottom: 10px;
+                            right: 10px;
+                            background: rgba(139, 0, 0, 0.8);
+                            padding: 5px 10px;
+                            border-radius: 5px;
+                            font-size: 12px;
+                        ">
+                            <i class="fa-solid fa-crow"></i> The Tower
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <p style="color: #d4af37; font-size: 14px;">
+                            <i class="fa-solid fa-circle-info"></i> 
+                            Наш магазин находится в самом сердце мистического Петербурга. 
+                            Ищите вывеску с горящей башней.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12">
+
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .contact-item p {
+            margin-left: 25px;
+            color: #ffffff;
+            font-size: 16px;
+        }
+        
+        .btn-tarot:hover {
+            background: #d4af37 !important;
+            color: #000 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .contact-card, .map-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+{% endblock content %}
